@@ -1,0 +1,16 @@
+from pydantic import BaseModel
+from datetime import datetime
+
+class CommentCreate(BaseModel):
+    text: str
+
+class CommentResponse(BaseModel):
+    id: int
+    song_id: int
+    user_id: int
+    text: str
+    created_at: datetime
+    updated_at: datetime
+
+    class Config:
+        from_attributes = True
